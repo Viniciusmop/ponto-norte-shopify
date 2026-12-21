@@ -1,0 +1,19 @@
+# Configuração do app Ponto Norte (bônus do desafio).
+# Rode `shopify app config link` para preencher o client_id do seu app no Partners.
+name = "ponto-norte-app"
+client_id = ""
+application_url = "https://example.com"
+embedded = false
+
+[access_scopes]
+scopes = "read_orders,read_products,write_discounts"
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = ["orders/create", "orders/paid", "orders/cancelled"]
+  uri = "https://SEU-ENDERECO-PUBLICO/webhooks/pedidos"
+
+[build]
+automatically_update_urls_on_dev = true

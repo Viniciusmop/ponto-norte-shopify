@@ -46,8 +46,14 @@ O ponto de partida é o [Dawn](https://github.com/Shopify/dawn), tema de referê
 | 2. Home com 3 seções editáveis pelo lojista | ✅ (4 seções) | `pn-destaque`, `pn-grade-produtos`, `pn-na-trilha`, `pn-chamada-acao` |
 | 3. Página de produto com especificações via metaobject e seletor de variante que troca preço e imagem | ✅ | `pn-especificacoes` + seletor de variante do Dawn |
 | 4. Carrinho lateral que funciona sem recarregar a página | ✅ | Carrinho *drawer* do Dawn, ativado em `config/settings_data.json` |
-| 5. Desconto de 10% em bicicleta + capacete (Shopify Functions) | ⏳ Bônus, não feito | Ver [O que ficou de fora](#o-que-ficou-de-fora) |
-| 6. App de webhooks para pedidos | ⏳ Bônus, não feito | Ver [O que ficou de fora](#o-que-ficou-de-fora) |
+| 5. Desconto de 10% em bicicleta + capacete (Shopify Functions) | ✅ Bônus | `app/extensions/desconto-bike-capacete` |
+| 6. App de webhooks para pedidos | ✅ Bônus | `app/webhooks` |
+
+Além do roteiro, a loja foi tratada como um site publicado de verdade:
+
+- **Marca:** nome Ponto Norte, logo e favicon próprios.
+- **Institucional:** páginas *Sobre*, *Perguntas frequentes* e *Contato*; políticas de frete, trocas, termos e privacidade; rodapé com menus *Institucional* e *Ajuda* e newsletter.
+- **Catálogo:** coleções com descrição e banner, coleção *Acessórios*, ficha técnica também no capacete (template `product.capacete`) e "Você também pode gostar" na página de produto.
 
 A loja está toda em português (idioma padrão pt-BR, menus e páginas traduzidos).
 
@@ -71,11 +77,19 @@ assets/
   pn-tema.css               Ajustes globais de identidade (tipografia, botões, detalhes)
 templates/
   index.json                Home montada com as seções pn-*
-  product.json              Página de produto com a ficha técnica
+  product.json              Página de produto com a ficha técnica e vantagens
+  product.capacete.json     Variação da página de produto com a ficha do capacete
+  page.sobre.json           Página Sobre (história, oficina e valores)
+  page.faq.json             Perguntas frequentes em acordeão
+sections/footer-group.json  Rodapé com marca, menus e newsletter
 config/
-  settings_data.json        Cores, fontes e carrinho lateral
+  settings_data.json        Cores, fontes, logo, favicon e carrinho lateral
 dados/
   produtos-ponto-norte.csv  Catálogo para importar no admin
+app/                        Itens bônus (não vai para o tema)
+  extensions/desconto-bike-capacete/  Shopify Function de desconto
+  webhooks/                 Receptor de webhooks de pedidos
+  test/                     Testes com node:test
 ```
 
 ---
@@ -95,6 +109,23 @@ O preview local abre em `http://127.0.0.1:9292`. Para checar a qualidade do cód
 ```bash
 shopify theme check
 ```
+
+### App bônus (desconto e webhooks)
+
+```bash
+cd app
+npm test                          # 8 testes: regra do desconto e webhooks
+shopify app config link           # liga a pasta a um app no Partners
+shopify app deploy                # publica a Function e as inscrições de webhook
+```
+
+Depois do deploy, crie o desconto em *Descontos → Criar desconto → Desconto bike + capacete* (tipo automático). Para receber os pedidos localmente:
+
+```bash
+SHOPIFY_API_SECRET=segredo-do-app npm run webhooks   # ouve em :3000/webhooks/pedidos
+```
+
+Exponha a porta com um túnel (por exemplo `cloudflared tunnel --url http://localhost:3000`) e troque `uri` em `shopify.app.toml` pelo endereço gerado.
 
 ### Dados que a loja precisa ter
 
@@ -125,8 +156,12 @@ shopify theme check
 - **Botões com canto cortado.** Os botões cheios do tema inteiro têm o canto inferior direito cortado na diagonal (`clip-path`), como uma placa de trilha. Os das seções `pn-*` ganham uma seta que avança no hover.
 - **Recorte de cordilheira.** Um SVG na base do destaque, pintado com a cor de fundo da seção seguinte, faz a transição entre as seções.
 
+**Itens bônus**
+- **Desconto pela API unificada de descontos.** A Function usa o alvo `cart.lines.discounts.generate.run` e identifica bike e capacete pelo *Tipo de produto* (`Bicicleta` / `Capacete`), que o lojista já controla no admin. Com os dois no carrinho, as duas linhas ganham 10%; sem um deles, a Function não devolve nenhuma operação.
+- **Webhooks sem framework.** O receptor usa só `node:http` e `node:crypto`: valida o HMAC do corpo cru com `timingSafeEqual`, responde 200 na hora (a Shopify espera menos de 5 s) e só então grava um resumo do pedido em JSON Lines. Assinatura inválida recebe 401.
+
 **Qualidade**
-- **Theme Check no CI.** Cada push roda o Theme Check pelo GitHub Actions. Os arquivos `pn-*` não têm nenhum aviso; os avisos restantes são do próprio Dawn.
+- **CI com dois jobs.** Cada push roda o Theme Check e os testes do app pelo GitHub Actions. Os arquivos `pn-*` não têm nenhum aviso; os avisos restantes são do próprio Dawn.
 
 ---
 
@@ -142,12 +177,14 @@ Cada etapa foi entregue num pull request próprio:
 | [#6](https://github.com/Viniciusmop/ponto-norte-shopify/pull/6) | Conteúdo inicial da home |
 | [#7](https://github.com/Viniciusmop/ponto-norte-shopify/pull/7) | Identidade visual de mountain bike, seção Na trilha e fotos reais |
 | [#8](https://github.com/Viniciusmop/ponto-norte-shopify/pull/8) | Organização do README e do repositório |
+| [#9](https://github.com/Viniciusmop/ponto-norte-shopify/pull/9) | Marca, rodapé institucional, FAQ, Sobre e página de capacete |
+| [#10](https://github.com/Viniciusmop/ponto-norte-shopify/pull/10) | Itens bônus: desconto com Shopify Functions e webhooks de pedidos |
 
 ---
 
 ## O que ficou de fora
 
-- **Itens bônus 5 (desconto com Shopify Functions) e 6 (webhooks de pedidos).** Priorizei entregar os itens obrigatórios completos e testados. O caminho seria partir do [discounts-reference-app](https://github.com/Shopify/discounts-reference-app) e do [template de app](https://github.com/Shopify/shopify-app-template-react-router) oficiais da Shopify.
+- **Persistência dos webhooks.** Os pedidos vão para um arquivo JSON Lines. Numa loja real, iriam para um banco ou planilha, com fila e nova tentativa em caso de falha.
 - **Traduções do editor.** O Dawn usa chaves de tradução (`t:`) nos rótulos do `{% schema %}`; nas seções `pn-*` os rótulos estão direto em português. O aviso que `pn-especificacoes` mostra no editor também deveria ir para `locales/`.
 - **Fotos de estúdio.** As fotos de produto são de banco de imagens. Numa loja real entrariam fotos padronizadas, com o mesmo fundo e ângulo.
 
@@ -165,6 +202,7 @@ O desafio permite IA, desde que eu saiba explicar cada trecho. Usei o Claude (An
 | Catálogo | Gerou o CSV com bicicletas, variantes e capacete | Conferi a importação e as variantes no admin |
 | Metaobject | Fez o cadastro no admin pelo navegador | Conferi as chaves e o resultado na loja |
 | Identidade visual | Pesquisou referências de MTB e propôs paleta, tipografia e fotos | Aprovei o visual e pedi os ajustes de foto e botões |
+| Itens bônus | Escreveu a Function de desconto, o receptor de webhooks e os testes | Revisei a regra e rodei os testes |
 | Git e documentação | Organizou os commits por etapa e redigiu o README | Revisei o texto e as decisões descritas |
 
 ---
