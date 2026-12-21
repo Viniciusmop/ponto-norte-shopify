@@ -10,3 +10,5 @@ Thumbs.db
 .shopify
 node_modules
 *.zip
+# Arquivos de dados locais (CSV de importação de produtos)
+*.csv
