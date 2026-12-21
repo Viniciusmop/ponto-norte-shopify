@@ -18,9 +18,24 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div class="pn-cta-wrap color-{{ section.settings.color_scheme }} gradient{% if section.settings.image != blank %} pn-cta-wrap--imagem{% endif %}">
+  {%- if section.settings.image != blank -%}
+    <div class="pn-cta__media" aria-hidden="true">
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag: widths: '750, 1100, 1500, 2400', sizes: '100vw', class: 'pn-cta__image', loading: 'lazy'
+      }}
+      <div class="pn-cta__overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+    </div>
+  {%- endif -%}
+
   <div class="pn-cta page-width section-{{ section.id }}-padding">
     <div class="pn-cta__box">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="pn-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
       {%- if section.settings.heading != blank -%}
         <h2 class="pn-cta__heading h1">{{ section.settings.heading }}</h2>
       {%- endif -%}
@@ -53,6 +68,38 @@
 </div>
 
 {% stylesheet %}
+  .pn-cta-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pn-cta__media,
+  .pn-cta__overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pn-cta__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pn-cta__overlay {
+    background: #0e1411;
+  }
+
+  .pn-cta-wrap--imagem .pn-cta {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+  }
+
+  .pn-cta-wrap--imagem .pn-cta__heading,
+  .pn-cta-wrap--imagem .pn-cta__text {
+    color: #fff;
+  }
+
   .pn-cta__box {
     display: flex;
     flex-direction: column;
@@ -84,6 +131,12 @@
   "max_blocks": 2,
   "settings": [
     {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sobretítulo",
+      "default": "Bike fit"
+    },
+    {
       "type": "inline_richtext",
       "id": "heading",
       "label": "Título",
@@ -98,6 +151,21 @@
     {
       "type": "header",
       "content": "Aparência"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagem de fundo (opcional)"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Escurecer imagem",
+      "min": 0,
+      "max": 90,
+      "step": 10,
+      "unit": "%",
+      "default": 60
     },
     {
       "type": "color_scheme",

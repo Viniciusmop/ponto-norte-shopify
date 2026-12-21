@@ -21,6 +21,8 @@ O tema parte do [Dawn](https://github.com/Shopify/dawn), o tema de referência d
 | 5. Desconto bicicleta + capacete (Shopify Functions) | ⏳ Não feito | Ver "O que ficou de fora" |
 | 6. Histórico de pedidos via webhooks | ⏳ Não feito | Ver "O que ficou de fora" |
 
+Além das 3 seções pedidas, a home tem uma quarta seção editável, **Na trilha** (`sections/pn-na-trilha.liquid`): foto, texto e números de destaque em blocos.
+
 Todas as seções novas começam com **`pn-`** (de Ponto Norte), para separar o que é meu do que é do Dawn.
 
 ---
@@ -61,6 +63,8 @@ Os produtos foram cadastrados por importação de CSV. As ilustrações dos prod
 - **Especificações com metaobject + blocos.** Os dados técnicos ficam num metaobject (um cadastro por bicicleta, reaproveitável e com campos tipados), e cada linha da tabela é um bloco no editor. Assim o lojista escolhe rótulo, ordem e quais campos aparecem, sem mexer em código. A leitura do campo é dinâmica: `specs[block.settings.campo]`.
 - **HTML semântico na ficha técnica.** Pares rótulo/valor usam `<dl>`, `<dt>` e `<dd>`; linhas sem valor não são exibidas.
 - **Carrinho lateral nativo do Dawn.** O carrinho "drawer" já usa a Cart API (`/cart/add.js`, `/cart/change.js`) e atualiza a gaveta sem recarregar a página. Ativar e entender esse fluxo foi mais seguro do que reimplementar.
+- **Identidade visual de mountain bike.** Pesquisei sites de marcas de MTB e temas da Shopify para o segmento e segui os padrões que se repetem: destaque em tela cheia com foto de trilha, títulos condensados em caixa alta (Oswald), paleta de terra e mata com um laranja de destaque. As cores ficam nos esquemas de cores do Dawn (editáveis pelo lojista); o que não é configuração está em `assets/pn-tema.css`, carregado depois do `base.css`.
+- **Recorte de cordilheira reutilizável.** O snippet `snippets/pn-cordilheira.liquid` desenha um SVG na base do destaque, pintado com a cor de fundo da seção seguinte (o lojista escolhe o esquema), para as seções se encaixarem.
 - **Padrões do Dawn nas seções novas:** espaçamento responsivo por `section.id`, esquemas de cores (`color_scheme`), `image_tag` com vários tamanhos e `loading`/`fetchpriority` no banner, `block.shopify_attributes` para o editor reconhecer os blocos.
 
 ---
@@ -92,4 +96,6 @@ O desafio permite IA desde que cada trecho seja explicado. Usei o Claude (Anthro
 
 ## Créditos
 
+- Fotos (Unsplash, licença gratuita): [Tom Conway](https://unsplash.com/photos/Ep7llSmzHmQ) (destaque), [Chip Vincent](https://unsplash.com/photos/MqpjE65wtqA) (Na trilha), [Mick Haupt](https://unsplash.com/photos/9ZDh5JLYJRw) (chamada para ação). Ficam nos Arquivos da loja, não no repositório.
+- Fontes: Oswald (títulos) e Assistant (texto), da biblioteca de fontes da Shopify.
 - Tema base: [Shopify Dawn](https://github.com/Shopify/dawn) – Copyright Shopify Inc., licença MIT (ver `LICENSE.md`).

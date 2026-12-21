@@ -3,16 +3,62 @@
     "pn_destaque": {
       "type": "pn-destaque",
       "settings": {
-        "image": "shopify://shop_images/serra-mtb-laranja.png",
-        "overlay_opacity": 30,
-        "button_link": "shopify://collections/all"
+        "image": "shopify://shop_images/pn-hero-trilha-floresta.jpg",
+        "overlay_opacity": 90,
+        "height": "large",
+        "eyebrow": "Mountain bikes montadas sob encomenda",
+        "heading": "Sua próxima trilha começa aqui",
+        "text": "<p>Escolha o modelo, o tamanho e a cor. A gente monta peça por peça e regula para o seu jeito de pedalar.</p>",
+        "button_label": "Ver bicicletas",
+        "button_link": "shopify://collections/all",
+        "color_scheme": "scheme-3",
+        "show_cordilheira": true,
+        "cordilheira_scheme": "scheme-1"
       }
     },
     "pn_grade": {
       "type": "pn-grade-produtos",
       "settings": {
+        "heading": "Escolha a sua",
         "collection": "all",
-        "products_to_show": 4
+        "products_to_show": 4,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "pn_trilha": {
+      "type": "pn-na-trilha",
+      "blocks": {
+        "n1": {
+          "type": "numero",
+          "settings": {
+            "valor": "29\"",
+            "legenda": "Aro"
+          }
+        },
+        "n2": {
+          "type": "numero",
+          "settings": {
+            "valor": "1x12",
+            "legenda": "Câmbio"
+          }
+        },
+        "n3": {
+          "type": "numero",
+          "settings": {
+            "valor": "130 mm",
+            "legenda": "Suspensão"
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/pn-trilha-salto.jpg",
+        "button_link": "shopify://collections/mountain-bikes",
+        "color_scheme": "scheme-2"
       }
     },
     "pn_cta": {
@@ -21,6 +67,7 @@
         "botao_1": {
           "type": "button",
           "settings": {
+            "label": "Falar com a gente",
             "link": "shopify://pages/contact"
           }
         }
@@ -28,12 +75,18 @@
       "block_order": [
         "botao_1"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Bike fit",
+        "image": "shopify://shop_images/pn-estrada-de-terra.jpg",
+        "overlay_opacity": 60,
+        "color_scheme": "scheme-3"
+      }
     }
   },
   "order": [
     "pn_destaque",
     "pn_grade",
+    "pn_trilha",
     "pn_cta"
   ]
 }
