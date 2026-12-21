@@ -93,10 +93,51 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "especificacoes": {
+      "type": "pn-especificacoes",
+      "blocks": {
+        "spec_quadro": {
+          "type": "especificacao",
+          "settings": {
+            "label": "Quadro",
+            "campo": "quadro"
+          }
+        },
+        "spec_rodas": {
+          "type": "especificacao",
+          "settings": {
+            "label": "Rodas",
+            "campo": "rodas"
+          }
+        },
+        "spec_cambio": {
+          "type": "especificacao",
+          "settings": {
+            "label": "Câmbio",
+            "campo": "cambio"
+          }
+        },
+        "spec_peso": {
+          "type": "especificacao",
+          "settings": {
+            "label": "Peso",
+            "campo": "peso"
+          }
+        }
+      },
+      "block_order": [
+        "spec_quadro",
+        "spec_rodas",
+        "spec_cambio",
+        "spec_peso"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "especificacoes",
     "disclosures",
     "related-products"
   ]
