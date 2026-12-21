@@ -12,8 +12,21 @@ O ponto de partida é o [Dawn](https://github.com/Shopify/dawn), tema de referê
 
 ---
 
+## Prints
+
+| Home | Produtos |
+|---|---|
+| ![Home com o destaque](docs/prints/01-home.jpg) | ![Grade de produtos](docs/prints/02-produtos.jpg) |
+| **Seção Na trilha** | **Página de produto** |
+| ![Seção Na trilha](docs/prints/03-na-trilha.jpg) | ![Página de produto](docs/prints/04-produto.jpg) |
+
+![Carrinho lateral aberto](docs/prints/05-carrinho.jpg)
+
+---
+
 ## Sumário
 
+1. [Prints](#prints)
 1. [O que foi entregue](#o-que-foi-entregue)
 2. [Estrutura do código](#estrutura-do-código)
 3. [Como rodar](#como-rodar)
