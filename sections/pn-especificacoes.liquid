@@ -1,0 +1,184 @@
+{%- comment -%}
+  Seção: Especificações da bicicleta (Loja Ponto Norte)
+  Lê as especificações de um metaobject ligado ao produto.
+
+  Estrutura esperada no admin:
+  - Metaobject "Especificações" (tipo: especificacoes) com os campos:
+    quadro, rodas, cambio, peso (texto de uma linha)
+  - Metafield de produto custom.especificacoes, do tipo
+    "Referência de metaobject" apontando para "Especificações"
+
+  Cada linha da tabela é um bloco: o lojista escolhe o rótulo e
+  qual campo do metaobject aparece, e pode reordenar pelo editor.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign specs = product.metafields.custom.especificacoes.value
+-%}
+
+{%- if specs != blank -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="pn-specs page-width section-{{ section.id }}-padding">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pn-specs__heading h2">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      <dl class="pn-specs__list">
+        {%- for block in section.blocks -%}
+          {%- assign valor = specs[block.settings.campo] -%}
+          {%- if valor != blank -%}
+            <div class="pn-specs__row" {{ block.shopify_attributes }}>
+              <dt class="pn-specs__label">{{ block.settings.label | escape }}</dt>
+              <dd class="pn-specs__value">{{ valor }}</dd>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </dl>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="page-width section-{{ section.id }}-padding">
+    <p class="pn-specs__aviso">
+      Este produto ainda não tem especificações. Preencha o metafield "Especificações" no admin do produto.
+    </p>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .pn-specs__heading {
+    margin: 0 0 2.4rem;
+  }
+
+  .pn-specs__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 0;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+  }
+
+  @media screen and (min-width: 750px) {
+    .pn-specs__list {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 4rem;
+    }
+  }
+
+  .pn-specs__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.15);
+  }
+
+  .pn-specs__label {
+    color: rgba(var(--color-foreground), 0.7);
+  }
+
+  .pn-specs__value {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .pn-specs__aviso {
+    padding: 2rem;
+    border: 0.1rem dashed rgba(var(--color-foreground), 0.3);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PN · Especificações",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Título",
+      "default": "Especificações"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de cores",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço acima",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço abaixo",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "especificacao",
+      "name": "Especificação",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Rótulo",
+          "default": "Quadro"
+        },
+        {
+          "type": "select",
+          "id": "campo",
+          "label": "Campo do metaobject",
+          "options": [
+            { "value": "quadro", "label": "Quadro" },
+            { "value": "rodas", "label": "Rodas" },
+            { "value": "cambio", "label": "Câmbio" },
+            { "value": "peso", "label": "Peso" }
+          ],
+          "default": "quadro"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PN · Especificações",
+      "blocks": [
+        { "type": "especificacao", "settings": { "label": "Quadro", "campo": "quadro" } },
+        { "type": "especificacao", "settings": { "label": "Rodas", "campo": "rodas" } },
+        { "type": "especificacao", "settings": { "label": "Câmbio", "campo": "cambio" } },
+        { "type": "especificacao", "settings": { "label": "Peso", "campo": "peso" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
