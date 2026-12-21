@@ -1,0 +1,12 @@
+{
+  "name": "desconto-bike-capacete",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "shopify app function build",
+    "typegen": "shopify app function typegen"
+  },
+  "dependencies": {
+    "@shopify/shopify_function": "^1.1.0"
+  }
+}
