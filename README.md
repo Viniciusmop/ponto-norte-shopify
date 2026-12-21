@@ -5,7 +5,7 @@ Tema da **Loja Ponto Norte**, uma loja fictícia de bicicletas montadas sob enco
 O tema parte do [Dawn](https://github.com/Shopify/dawn), o tema de referência da Shopify (licença MIT), e adiciona seções próprias, ficha técnica com metaobject e o carrinho lateral.
 
 - **Loja de desenvolvimento:** `case-vinicius.myshopify.com` (protegida por senha, que envio junto com a entrega)
-- **Link de preview do tema:** _(colar aqui o link gerado pelo `shopify theme push --unpublished`)_
+- **Loja publicada:** https://case-vinicius.myshopify.com (loja de desenvolvimento, protegida por senha: a senha vai junto com a entrega)
 - **Vídeo de apresentação:** _(colar aqui o link do vídeo)_
 
 ---
