@@ -1,0 +1,247 @@
+{%- comment -%}
+  Seção: Destaque (Loja Ponto Norte)
+  Banner da home com imagem de fundo, textos e botão.
+  Tudo vem do editor de temas: nada de texto ou imagem fixos no código.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #pn-destaque-{{ section.id }} .pn-destaque__overlay {
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  }
+{%- endstyle -%}
+
+<section
+  id="pn-destaque-{{ section.id }}"
+  class="pn-destaque pn-destaque--{{ section.settings.height }} color-{{ section.settings.color_scheme }} gradient"
+>
+  <div class="pn-destaque__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          widths: '750, 1100, 1500, 1800, 2400',
+          sizes: '100vw',
+          class: 'pn-destaque__image',
+          loading: 'eager',
+          fetchpriority: 'high'
+      }}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'pn-destaque__image placeholder-svg' }}
+    {%- endif -%}
+    <div class="pn-destaque__overlay" aria-hidden="true"></div>
+  </div>
+
+  <div class="pn-destaque__content page-width section-{{ section.id }}-padding pn-destaque__content--{{ section.settings.alignment }}">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="pn-destaque__eyebrow caption-with-letter-spacing">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="pn-destaque__heading h0">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.text != blank -%}
+      <div class="pn-destaque__text rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank -%}
+      <a
+        {% if section.settings.button_link != blank %}
+          href="{{ section.settings.button_link }}"
+        {% else %}
+          role="link" aria-disabled="true"
+        {% endif %}
+        class="button{% if section.settings.button_secondary %} button--secondary{% else %} button--primary{% endif %}"
+      >
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .pn-destaque {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .pn-destaque--small { min-height: 36rem; }
+  .pn-destaque--medium { min-height: 52rem; }
+  .pn-destaque--large { min-height: 68rem; }
+
+  .pn-destaque__media,
+  .pn-destaque__overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pn-destaque__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pn-destaque__overlay {
+    background: #000;
+  }
+
+  .pn-destaque__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 100%;
+    color: #fff;
+  }
+
+  .pn-destaque__content--left { align-items: flex-start; text-align: left; }
+  .pn-destaque__content--center { align-items: center; text-align: center; }
+
+  .pn-destaque__heading,
+  .pn-destaque__eyebrow,
+  .pn-destaque__text {
+    margin: 0;
+    color: inherit;
+    max-width: 64rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PN · Destaque",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagem de fundo"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Escurecer imagem",
+      "min": 0,
+      "max": 90,
+      "step": 10,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Altura",
+      "options": [
+        { "value": "small", "label": "Pequena" },
+        { "value": "medium", "label": "Média" },
+        { "value": "large", "label": "Grande" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alinhamento do texto",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Textos"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Texto acima do título",
+      "default": "Montadas sob encomenda"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Título",
+      "default": "A bike certa para o seu caminho"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto",
+      "default": "<p>Escolha o modelo, o tamanho e a cor. A gente monta peça por peça.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Botão"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto do botão",
+      "default": "Ver bicicletas"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link do botão"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_secondary",
+      "label": "Botão com estilo contorno",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Aparência"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de cores",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço acima",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço abaixo",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "PN · Destaque"
+    }
+  ]
+}
+{% endschema %}
