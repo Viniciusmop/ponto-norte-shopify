@@ -4,16 +4,42 @@
   "sections": {
     "footer": {
       "type": "footer",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "marca": {
+          "type": "text",
+          "settings": {
+            "heading": "Ponto Norte",
+            "subtext": "<p>Mountain bikes montadas sob encomenda e reguladas para o seu jeito de pedalar.</p>"
+          }
+        },
+        "institucional": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Institucional",
+            "menu": "institucional"
+          }
+        },
+        "ajuda": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Ajuda",
+            "menu": "ajuda"
+          }
+        }
+      },
+      "block_order": [
+        "marca",
+        "institucional",
+        "ajuda"
+      ],
       "settings": {
         "color_scheme": "scheme-3",
         "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
+        "newsletter_heading": "Novidades e lançamentos",
+        "enable_follow_on_shop": false,
         "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
         "payment_enable": true,
         "show_policy": true,
         "margin_top": 0,
