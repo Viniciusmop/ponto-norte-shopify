@@ -1,12 +1,40 @@
-# Loja Ponto Norte – tema Shopify
+# Loja Ponto Norte · tema Shopify
 
-Tema da **Loja Ponto Norte**, uma loja fictícia de bicicletas montadas sob encomenda, feito como case para o desafio de desenvolvedor Shopify júnior.
+Tema de uma loja fictícia de **mountain bikes montadas sob encomenda**, desenvolvido como case para o desafio de desenvolvedor Shopify júnior.
 
-O tema parte do [Dawn](https://github.com/Shopify/dawn), o tema de referência da Shopify (licença MIT), e adiciona seções próprias, ficha técnica com metaobject e o carrinho lateral.
+O ponto de partida é o [Dawn](https://github.com/Shopify/dawn), tema de referência da Shopify. Sobre ele construí seções próprias editáveis pelo lojista, uma ficha técnica alimentada por metaobject, o carrinho lateral e uma identidade visual inspirada em marcas de mountain bike.
 
-- **Loja de desenvolvimento:** `case-vinicius.myshopify.com` (protegida por senha, que envio junto com a entrega)
-- **Loja publicada:** https://case-vinicius.myshopify.com (loja de desenvolvimento, protegida por senha: a senha vai junto com a entrega)
-- **Vídeo de apresentação:** _(colar aqui o link do vídeo)_
+| | |
+|---|---|
+| **Loja** | https://case-vinicius.myshopify.com (loja de desenvolvimento, protegida por senha; a senha vai junto com a entrega) |
+| **Vídeo** | _(link do vídeo)_ |
+| **Stack** | Shopify Online Store 2.0 · Liquid · CSS · Shopify CLI · Theme Check · GitHub Actions |
+
+---
+
+## Prints
+
+| Home | Produtos |
+|---|---|
+| ![Home com o destaque](docs/prints/01-home.jpg) | ![Grade de produtos](docs/prints/02-produtos.jpg) |
+| **Seção Na trilha** | **Página de produto** |
+| ![Seção Na trilha](docs/prints/03-na-trilha.jpg) | ![Página de produto](docs/prints/04-produto.jpg) |
+
+![Carrinho lateral aberto](docs/prints/05-carrinho.jpg)
+
+---
+
+## Sumário
+
+1. [Prints](#prints)
+1. [O que foi entregue](#o-que-foi-entregue)
+2. [Estrutura do código](#estrutura-do-código)
+3. [Como rodar](#como-rodar)
+4. [Decisões técnicas](#decisões-técnicas)
+5. [Histórico de desenvolvimento](#histórico-de-desenvolvimento)
+6. [O que ficou de fora](#o-que-ficou-de-fora)
+7. [Uso de IA](#uso-de-ia)
+8. [Créditos](#créditos)
 
 ---
 
@@ -14,22 +42,47 @@ O tema parte do [Dawn](https://github.com/Shopify/dawn), o tema de referência d
 
 | Item do desafio | Status | Onde está |
 |---|---|---|
-| 1. Catálogo: 5 bicicletas com variantes de tamanho e cor, 2 coleções | ✅ | Admin da loja (importado por CSV) |
-| 2. Home com 3 seções editáveis pelo lojista | ✅ | `sections/pn-destaque.liquid`, `sections/pn-grade-produtos.liquid`, `sections/pn-chamada-acao.liquid` |
-| 3. Página de produto com especificações (metaobject) e seletor de variante | ✅ | `sections/pn-especificacoes.liquid` + seletor de variante do Dawn |
-| 4. Carrinho lateral sem recarregar a página | ✅ | Carrinho "drawer" do Dawn, ativado em `config/settings_data.json` |
-| 5. Desconto bicicleta + capacete (Shopify Functions) | ⏳ Não feito | Ver "O que ficou de fora" |
-| 6. Histórico de pedidos via webhooks | ⏳ Não feito | Ver "O que ficou de fora" |
+| 1. Catálogo com 5 bicicletas, variantes de tamanho e cor, 2 coleções | ✅ | Admin da loja, importado por CSV (`dados/produtos-ponto-norte.csv`) |
+| 2. Home com 3 seções editáveis pelo lojista | ✅ (4 seções) | `pn-destaque`, `pn-grade-produtos`, `pn-na-trilha`, `pn-chamada-acao` |
+| 3. Página de produto com especificações via metaobject e seletor de variante que troca preço e imagem | ✅ | `pn-especificacoes` + seletor de variante do Dawn |
+| 4. Carrinho lateral que funciona sem recarregar a página | ✅ | Carrinho *drawer* do Dawn, ativado em `config/settings_data.json` |
+| 5. Desconto de 10% em bicicleta + capacete (Shopify Functions) | ⏳ Bônus, não feito | Ver [O que ficou de fora](#o-que-ficou-de-fora) |
+| 6. App de webhooks para pedidos | ⏳ Bônus, não feito | Ver [O que ficou de fora](#o-que-ficou-de-fora) |
 
-Além das 3 seções pedidas, a home tem uma quarta seção editável, **Na trilha** (`sections/pn-na-trilha.liquid`): foto, texto e números de destaque em blocos.
+A loja está toda em português (idioma padrão pt-BR, menus e páginas traduzidos).
 
-Todas as seções novas começam com **`pn-`** (de Ponto Norte), para separar o que é meu do que é do Dawn.
+---
+
+## Estrutura do código
+
+Todo arquivo criado por mim começa com **`pn-`** (de Ponto Norte), para separar o código próprio do código do Dawn.
+
+```
+sections/
+  pn-destaque.liquid        Banner da home: foto, textos, botão e recorte de cordilheira
+  pn-grade-produtos.liquid  Grade de produtos de uma coleção (usa o card-product do Dawn)
+  pn-na-trilha.liquid       Foto + texto + números de destaque em blocos
+  pn-chamada-acao.liquid    Faixa final com foto de fundo opcional e até 2 botões
+  pn-especificacoes.liquid  Ficha técnica da bicicleta, lida do metaobject
+snippets/
+  pn-cordilheira.liquid     SVG da cordilheira que "encaixa" uma seção na outra
+  pn-seta.liquid            Seta dos botões
+assets/
+  pn-tema.css               Ajustes globais de identidade (tipografia, botões, detalhes)
+templates/
+  index.json                Home montada com as seções pn-*
+  product.json              Página de produto com a ficha técnica
+config/
+  settings_data.json        Cores, fontes e carrinho lateral
+dados/
+  produtos-ponto-norte.csv  Catálogo para importar no admin
+```
 
 ---
 
 ## Como rodar
 
-**Pré-requisitos:** Node.js 22.12+, Git 2.28+ e a [Shopify CLI](https://shopify.dev/docs/api/shopify-cli).
+**Pré-requisitos:** Node.js 22.12+, Git e a [Shopify CLI](https://shopify.dev/docs/api/shopify-cli).
 
 ```bash
 git clone https://github.com/Viniciusmop/ponto-norte-shopify.git
@@ -37,68 +90,89 @@ cd ponto-norte-shopify
 shopify theme dev --store SUA-LOJA.myshopify.com
 ```
 
-O preview abre em `http://127.0.0.1:9292`. Para conferir os avisos de qualidade:
+O preview local abre em `http://127.0.0.1:9292`. Para checar a qualidade do código:
 
 ```bash
 shopify theme check
 ```
 
-### Dados que o tema espera encontrar na loja
+### Dados que a loja precisa ter
 
-A seção de especificações lê dados cadastrados no admin. Para reproduzir em outra loja:
-
-1. **Metaobject** `Especificações` (tipo `especificacoes`), com quatro campos de texto de uma linha: `quadro`, `rodas`, `cambio`, `peso`. Acesso pela vitrine (Storefront) ligado.
-2. **Metafield de produto** `custom.especificacoes`, do tipo referência de metaobject, apontando para `Especificações`.
-3. Uma entrada de especificações por bicicleta, ligada ao produto.
-
-Os produtos foram cadastrados por importação de CSV. As ilustrações dos produtos ficam no branch [`imagens-produtos`](https://github.com/Viniciusmop/ponto-norte-shopify/tree/imagens-produtos), junto com o script que as desenha.
+1. **Produtos:** importar `dados/produtos-ponto-norte.csv` em *Produtos → Importar*. As coleções *Bicicletas Urbanas* e *Mountain Bikes* são criadas na importação.
+2. **Metaobject** `Especificações` (tipo `especificacoes`) com quatro campos de texto de uma linha: `quadro`, `rodas`, `cambio` e `peso`, com acesso pela vitrine ligado.
+3. **Metafield de produto** `custom.especificacoes`, do tipo referência para o metaobject acima.
+4. **Uma entrada de especificações por bicicleta**, vinculada ao produto.
+5. **Imagens da home** nos Arquivos da loja (*Conteúdo → Arquivos*): `pn-hero-silhueta.jpg`, `pn-trilha-salto.jpg` e `pn-estrada-de-terra.jpg`. Sem elas, as seções mostram imagens de exemplo e continuam funcionando.
 
 ---
 
 ## Decisões técnicas
 
-- **Dawn como base.** É o tema de referência da Shopify, já tem acessibilidade, performance e os padrões do Online Store 2.0. O trabalho foi construir em cima dele, sem reescrever o que já funciona bem.
-- **Nada de texto ou imagem fixos no código.** Títulos, textos, botões, links, imagens, cores e espaçamentos das seções vêm do `{% schema %}` e podem ser trocados pelo lojista no editor de temas.
-- **Grade de produtos reaproveita o `card-product` do Dawn.** O card do Dawn já traz preço, selo de promoção, segunda foto e acessibilidade; reescrever seria mais código com mais chance de erro, e mantém a grade igual ao resto da loja.
-- **Especificações com metaobject + blocos.** Os dados técnicos ficam num metaobject (um cadastro por bicicleta, reaproveitável e com campos tipados), e cada linha da tabela é um bloco no editor. Assim o lojista escolhe rótulo, ordem e quais campos aparecem, sem mexer em código. A leitura do campo é dinâmica: `specs[block.settings.campo]`.
-- **HTML semântico na ficha técnica.** Pares rótulo/valor usam `<dl>`, `<dt>` e `<dd>`; linhas sem valor não são exibidas.
-- **Carrinho lateral nativo do Dawn.** O carrinho "drawer" já usa a Cart API (`/cart/add.js`, `/cart/change.js`) e atualiza a gaveta sem recarregar a página. Ativar e entender esse fluxo foi mais seguro do que reimplementar.
-- **Identidade visual de mountain bike.** Pesquisei sites de marcas de MTB e temas da Shopify para o segmento e segui os padrões que se repetem: destaque em tela cheia com foto de trilha, títulos condensados em caixa alta (Oswald), paleta de terra e mata com um laranja de destaque. As cores ficam nos esquemas de cores do Dawn (editáveis pelo lojista); o que não é configuração está em `assets/pn-tema.css`, carregado depois do `base.css`.
-- **Botões com canto cortado.** Os botões cheios do tema inteiro (inclusive "Adicionar ao carrinho") têm o canto inferior direito cortado na diagonal via `clip-path`, e os das seções `pn-*` ganham uma seta (`snippets/pn-seta.liquid`) que avança no hover.
-- **Recorte de cordilheira reutilizável.** O snippet `snippets/pn-cordilheira.liquid` desenha um SVG na base do destaque, pintado com a cor de fundo da seção seguinte (o lojista escolhe o esquema), para as seções se encaixarem.
-- **Padrões do Dawn nas seções novas:** espaçamento responsivo por `section.id`, esquemas de cores (`color_scheme`), `image_tag` com vários tamanhos e `loading`/`fetchpriority` no banner, `block.shopify_attributes` para o editor reconhecer os blocos.
+**Base e organização**
+- **Construir sobre o Dawn, sem reescrever.** O Dawn já resolve acessibilidade, performance e os padrões do Online Store 2.0. O trabalho foi estender o tema, não refazê-lo.
+- **Nada de conteúdo fixo no código.** Textos, imagens, links, cores e espaçamentos das seções vêm do `{% schema %}`, então o lojista edita tudo no editor de temas.
+- **Seguir os padrões do Dawn nas seções novas:** espaçamento responsivo por `section.id`, esquemas de cores (`color_scheme`), `image_tag` com vários tamanhos, `loading`/`fetchpriority` no banner e `block.shopify_attributes` nos blocos.
+
+**Funcionalidades**
+- **Ficha técnica com metaobject + blocos.** Os dados ficam num metaobject (um cadastro por bicicleta, com campos tipados). Cada linha da ficha é um bloco no editor, então o lojista escolhe rótulo, ordem e quais campos exibir. A leitura é dinâmica: `specs[block.settings.campo]`. O HTML usa `<dl>`, `<dt>` e `<dd>`, e linhas sem valor não aparecem.
+- **Grade com o `card-product` do Dawn.** O card já traz preço, selo de promoção, segunda foto no hover e acessibilidade. Reaproveitar mantém a grade igual ao resto da loja e evita código duplicado.
+- **Carrinho lateral nativo.** O *drawer* do Dawn já usa a Cart API (`/cart/add.js`, `/cart/change.js`) e atualiza sem recarregar. Ativar e entender esse fluxo foi mais seguro do que reimplementá-lo.
+- **Uma foto por cor.** Cada variante de cor tem a própria imagem, então a foto troca junto com a cor escolhida.
+
+**Identidade visual**
+- **Referências de mountain bike.** Pesquisei sites de marcas de MTB e temas da Shopify do segmento e segui os padrões que se repetem: destaque em tela cheia com foto, títulos condensados em caixa alta (Oswald) e paleta de terra e mata com um laranja de destaque.
+- **Cores como configuração.** A paleta está nos esquemas de cores do Dawn, editáveis pelo lojista. O que não é configuração fica em `assets/pn-tema.css`, carregado depois do `base.css`.
+- **Botões com canto cortado.** Os botões cheios do tema inteiro têm o canto inferior direito cortado na diagonal (`clip-path`), como uma placa de trilha. Os das seções `pn-*` ganham uma seta que avança no hover.
+- **Recorte de cordilheira.** Um SVG na base do destaque, pintado com a cor de fundo da seção seguinte, faz a transição entre as seções.
+
+**Qualidade**
+- **Theme Check no CI.** Cada push roda o Theme Check pelo GitHub Actions. Os arquivos `pn-*` não têm nenhum aviso; os avisos restantes são do próprio Dawn.
+
+---
+
+## Histórico de desenvolvimento
+
+Cada etapa foi entregue num pull request próprio:
+
+| PR | Etapa |
+|---|---|
+| [#3](https://github.com/Viniciusmop/ponto-norte-shopify/pull/3) | Seções da home, ficha técnica com metaobject e carrinho lateral |
+| [#4](https://github.com/Viniciusmop/ponto-norte-shopify/pull/4) | README do projeto |
+| [#5](https://github.com/Viniciusmop/ponto-norte-shopify/pull/5) | Ajuste do CI herdado do Dawn (permissão do Theme Check) |
+| [#6](https://github.com/Viniciusmop/ponto-norte-shopify/pull/6) | Conteúdo inicial da home |
+| [#7](https://github.com/Viniciusmop/ponto-norte-shopify/pull/7) | Identidade visual de mountain bike, seção Na trilha e fotos reais |
+| [#8](https://github.com/Viniciusmop/ponto-norte-shopify/pull/8) | Organização do README e do repositório |
 
 ---
 
 ## O que ficou de fora
 
-- **Item 5 – desconto bicicleta + capacete (Shopify Functions)** e **item 6 – webhooks de pedido:** priorizei deixar os itens obrigatórios (1 a 4) completos e testados. O caminho seria partir do [discounts-reference-app](https://github.com/Shopify/discounts-reference-app) e do [app template](https://github.com/Shopify/shopify-app-template-react-router) oficiais da Shopify.
-- **Fotos reais dos produtos:** usei ilustrações geradas por código, uma por cor, para garantir que a imagem troque junto com a variante. Numa loja real entrariam fotos de estúdio.
-- **Aviso do editor em `pn-especificacoes`:** a mensagem mostrada só dentro do editor de temas, quando o produto não tem especificações, está escrita direto no código; o ideal é movê-la para `locales/`.
-- **Rótulos do `{% schema %}` em português fixo:** o Dawn usa chaves de tradução (`t:`); nas seções novas os rótulos do editor estão direto em português.
+- **Itens bônus 5 (desconto com Shopify Functions) e 6 (webhooks de pedidos).** Priorizei entregar os itens obrigatórios completos e testados. O caminho seria partir do [discounts-reference-app](https://github.com/Shopify/discounts-reference-app) e do [template de app](https://github.com/Shopify/shopify-app-template-react-router) oficiais da Shopify.
+- **Traduções do editor.** O Dawn usa chaves de tradução (`t:`) nos rótulos do `{% schema %}`; nas seções `pn-*` os rótulos estão direto em português. O aviso que `pn-especificacoes` mostra no editor também deveria ir para `locales/`.
+- **Fotos de estúdio.** As fotos de produto são de banco de imagens. Numa loja real entrariam fotos padronizadas, com o mesmo fundo e ângulo.
 
 ---
 
 ## Uso de IA
 
-O desafio permite IA desde que cada trecho seja explicado. Usei o Claude (Anthropic) como assistente:
+O desafio permite IA, desde que eu saiba explicar cada trecho. Usei o Claude (Anthropic) como assistente:
 
-| O que | Como a IA ajudou | O que eu revisei / ajustei |
+| Etapa | Como a IA ajudou | O que eu fiz |
 |---|---|---|
-| Plano de estudo e organização | Montou o cronograma e a lista de tarefas a partir do roteiro | Escolhi o escopo (itens 1 a 4 primeiro) |
-| Configuração do ambiente | Guiou a instalação de Node, Git, Shopify CLI e VS Code | Executei e validei cada passo |
-| As 4 seções `pn-*` | Escreveu o código inicial com explicação linha a linha | Revisei cada seção e testei no preview e no editor |
-| CSV de produtos | Gerou o arquivo com as 5 bicicletas, variantes e o capacete | Conferi a importação no admin |
-| Metaobject e metafield | Fez o cadastro no admin pelo navegador | Conferi chaves (`cambio` sem acento) e o resultado na loja |
-| Ilustrações dos produtos | Escreveu o script `draw_bikes.py` que desenha as bikes | Validei as cores contra as variantes |
-| Commits e README | Organizou os commits por etapa e redigiu este README | Revisei o texto e as decisões descritas |
+| Planejamento | Organizou as etapas a partir do roteiro do desafio | Defini o escopo: itens obrigatórios primeiro |
+| Ambiente | Ajudou a configurar Shopify CLI, Theme Check e loja de desenvolvimento | Configurei e validei cada etapa |
+| Seções `pn-*` | Escreveu o código inicial, com explicação linha a linha | Revisei cada seção e testei no preview e no editor |
+| Catálogo | Gerou o CSV com bicicletas, variantes e capacete | Conferi a importação e as variantes no admin |
+| Metaobject | Fez o cadastro no admin pelo navegador | Conferi as chaves e o resultado na loja |
+| Identidade visual | Pesquisou referências de MTB e propôs paleta, tipografia e fotos | Aprovei o visual e pedi os ajustes de foto e botões |
+| Git e documentação | Organizou os commits por etapa e redigiu o README | Revisei o texto e as decisões descritas |
 
 ---
 
 ## Créditos
 
-- Fotos (Unsplash, licença gratuita), guardadas nos Arquivos da loja e não no repositório:
-  - Home: [Nathanaël Desmeules](https://unsplash.com/photos/mWPdKMZPEpU) (destaque), [Chip Vincent](https://unsplash.com/photos/MqpjE65wtqA) (Na trilha), [Mick Haupt](https://unsplash.com/photos/9ZDh5JLYJRw) (chamada para ação).
+- **Tema base:** [Shopify Dawn](https://github.com/Shopify/dawn), Copyright Shopify Inc., licença MIT (ver `LICENSE.md`).
+- **Fontes:** Oswald (títulos) e Assistant (texto), da biblioteca de fontes da Shopify.
+- **Fotos** (Unsplash, licença gratuita), guardadas nos Arquivos da loja:
+  - Home: [Nathanaël Desmeules](https://unsplash.com/photos/mWPdKMZPEpU), [Chip Vincent](https://unsplash.com/photos/MqpjE65wtqA) e [Mick Haupt](https://unsplash.com/photos/9ZDh5JLYJRw).
   - Produtos: boris misevic, Tao Yuan, Tim Foster, Josh Lasley, Éole Wind, Dmitrii Vaccinium, Leoguar Electric Bikes, PJH, Emma Shulzhenko, Carl Nenzen Loven e bady abbas. As cores das variantes foram nomeadas de acordo com as fotos.
-- Fontes: Oswald (títulos) e Assistant (texto), da biblioteca de fontes da Shopify.
-- Tema base: [Shopify Dawn](https://github.com/Shopify/dawn) – Copyright Shopify Inc., licença MIT (ver `LICENSE.md`).

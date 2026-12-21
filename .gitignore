@@ -10,5 +10,6 @@ Thumbs.db
 .shopify
 node_modules
 *.zip
-# Arquivos de dados locais (CSV de importação de produtos)
+# CSVs soltos ficam fora do repositório; o catálogo oficial fica em dados/
 *.csv
+!dados/*.csv
