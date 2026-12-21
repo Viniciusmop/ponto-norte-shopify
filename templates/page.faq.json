@@ -1,0 +1,110 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "perguntas": {
+      "type": "collapsible-content",
+      "blocks": {
+        "q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Quanto tempo leva para montar e entregar a bike?",
+            "row_content": "<p>A montagem leva até 5 dias úteis após a confirmação do pagamento. Depois, o prazo da transportadora aparece no checkout, calculado pelo seu CEP.</p>",
+            "icon": "stopwatch"
+          }
+        },
+        "q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Como escolho o tamanho certo do quadro?",
+            "row_content": "<p>Use a sua altura como referência: <strong>P</strong> de 1,55 m a 1,68 m, <strong>M</strong> de 1,68 m a 1,80 m e <strong>G</strong> de 1,80 m a 1,92 m. Ficou em dúvida? Fale com a gente pela página de Contato.</p>",
+            "icon": "ruler"
+          }
+        },
+        "q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "A bicicleta chega montada?",
+            "row_content": "<p>Chega 90% montada e regulada. Guidão e pedais vão desmontados para o transporte, com as ferramentas e um guia rápido para o encaixe final.</p>",
+            "icon": "box"
+          }
+        },
+        "q4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Posso trocar de tamanho depois?",
+            "row_content": "<p>Sim. Fazemos a troca por outro tamanho do mesmo modelo em até 30 dias, sem custo de frete na primeira troca.</p>",
+            "icon": "return"
+          }
+        },
+        "q5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Qual é a garantia?",
+            "row_content": "<p>1 ano no quadro contra defeitos de fabricação e 90 dias nos componentes.</p>",
+            "icon": "check_mark"
+          }
+        },
+        "q6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Quais formas de pagamento vocês aceitam?",
+            "row_content": "<p>Cartão de crédito, Pix e boleto, todos pelo checkout seguro da Shopify.</p>",
+            "icon": "lock"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Perguntas frequentes",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "layout": "row",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": true,
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    },
+    "contato": {
+      "type": "pn-chamada-acao",
+      "blocks": {
+        "b1": {
+          "type": "button",
+          "settings": {
+            "label": "Falar com a gente",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ],
+      "settings": {
+        "eyebrow": "Ainda com dúvida?",
+        "heading": "A gente responde em até 2 dias úteis",
+        "text": "<p>Mande sua pergunta pela página de contato.</p>",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "perguntas",
+    "contato"
+  ]
+}
