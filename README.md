@@ -146,8 +146,8 @@ O desafio permite IA, desde que eu saiba explicar cada trecho. Usei o Claude (An
 
 | Etapa | Como a IA ajudou | O que eu fiz |
 |---|---|---|
-| Planejamento | Montou o cronograma a partir do roteiro do desafio | Defini o escopo: itens obrigatórios primeiro |
-| Ambiente | Guiou a instalação de Node, Git, Shopify CLI e VS Code | Executei e validei cada passo |
+| Planejamento | Organizou as etapas a partir do roteiro do desafio | Defini o escopo: itens obrigatórios primeiro |
+| Ambiente | Ajudou a configurar Shopify CLI, Theme Check e loja de desenvolvimento | Configurei e validei cada etapa |
 | Seções `pn-*` | Escreveu o código inicial, com explicação linha a linha | Revisei cada seção e testei no preview e no editor |
 | Catálogo | Gerou o CSV com bicicletas, variantes e capacete | Conferi a importação e as variantes no admin |
 | Metaobject | Fez o cadastro no admin pelo navegador | Conferi as chaves e o resultado na loja |
