@@ -1,0 +1,17 @@
+{%- comment -%}
+  Recorte em forma de cordilheira para a base das seções com foto.
+  Recebe:
+  - scheme: esquema de cores da seção que vem logo abaixo (a cor do recorte é
+    a cor de fundo desse esquema, para "encaixar" uma seção na outra).
+  Uso: {% render 'pn-cordilheira', scheme: section.settings.cordilheira_scheme %}
+{%- endcomment -%}
+<svg
+  class="pn-cordilheira color-{{ scheme }}"
+  style="background: transparent;"
+  viewBox="0 0 1440 80"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M0 80 L0 52 L90 30 L160 46 L250 12 L330 40 L410 26 L500 50 L590 18 L660 34 L740 6 L830 38 L910 22 L1000 48 L1080 16 L1160 36 L1240 20 L1330 44 L1440 28 L1440 80 Z"/>
+</svg>

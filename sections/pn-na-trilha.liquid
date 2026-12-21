@@ -1,0 +1,276 @@
+{%- comment -%}
+  Seção: Na trilha (Loja Ponto Norte)
+  Foto de um lado, texto do outro e uma fileira de números de destaque
+  (ex.: "29" / "Aro"). Cada número é um bloco: o lojista adiciona,
+  remove e reordena pelo editor de temas.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="pn-trilha page-width section-{{ section.id }}-padding{% if section.settings.image_position == 'right' %} pn-trilha--imagem-direita{% endif %}">
+    <div class="pn-trilha__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag: widths: '550, 750, 1100, 1600', sizes: '(min-width: 990px) 50vw, 100vw', class: 'pn-trilha__image', loading: 'lazy'
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'pn-trilha__image placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <div class="pn-trilha__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="pn-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pn-trilha__heading h1">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="pn-trilha__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="pn-trilha__numeros list-unstyled" role="list">
+          {%- for block in section.blocks -%}
+            <li class="pn-trilha__numero" {{ block.shopify_attributes }}>
+              <span class="pn-trilha__valor">{{ block.settings.valor | escape }}</span>
+              <span class="pn-trilha__legenda">{{ block.settings.legenda | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a
+          {% if section.settings.button_link != blank %}
+            href="{{ section.settings.button_link }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+          class="button pn-botao button--primary"
+        >
+          {{- section.settings.button_label | escape -}}
+        {%- render 'pn-seta' -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pn-trilha {
+    display: grid;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 990px) {
+    .pn-trilha {
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+    }
+
+    .pn-trilha--imagem-direita .pn-trilha__media {
+      order: 2;
+    }
+  }
+
+  .pn-trilha__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--media-radius);
+  }
+
+  /* Faixa laranja atrás da foto, como a terra da trilha */
+  .pn-trilha__media::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40%;
+    height: 0.8rem;
+    background: rgb(var(--pn-laranja));
+  }
+
+  .pn-trilha__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pn-trilha__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .pn-trilha__heading,
+  .pn-trilha__text {
+    margin: 0;
+  }
+
+  .pn-trilha__numeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 2.4rem;
+    width: 100%;
+    margin: 1.2rem 0;
+    padding: 2.4rem 0;
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.15);
+  }
+
+  .pn-trilha__numero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .pn-trilha__valor {
+    font-family: var(--font-heading-family);
+    font-size: 4rem;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgb(var(--pn-laranja));
+  }
+
+  .pn-trilha__legenda {
+    font-size: 1.3rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PN · Na trilha",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagem"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Posição da imagem",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sobretítulo",
+      "default": "Na trilha"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Título",
+      "default": "Feita para descer sem medo"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto",
+      "default": "<p>Cada bike sai da oficina montada e regulada para o seu tamanho e o seu tipo de trilha.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto do botão",
+      "default": "Ver mountain bikes"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link do botão"
+    },
+    {
+      "type": "header",
+      "content": "Aparência"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Esquema de cores",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço acima",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço abaixo",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "numero",
+      "name": "Número de destaque",
+      "settings": [
+        {
+          "type": "text",
+          "id": "valor",
+          "label": "Valor",
+          "default": "29\""
+        },
+        {
+          "type": "text",
+          "id": "legenda",
+          "label": "Legenda",
+          "default": "Aro"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PN · Na trilha",
+      "blocks": [
+        { "type": "numero", "settings": { "valor": "29\"", "legenda": "Aro" } },
+        { "type": "numero", "settings": { "valor": "1x12", "legenda": "Câmbio" } },
+        { "type": "numero", "settings": { "valor": "130 mm", "legenda": "Suspensão" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
