@@ -64,9 +64,10 @@
           {% else %}
             role="link" aria-disabled="true"
           {% endif %}
-          class="button button--primary"
+          class="button pn-botao button--primary"
         >
           {{- section.settings.button_label | escape -}}
+        {%- render 'pn-seta' -%}
         </a>
       {%- endif -%}
     </div>

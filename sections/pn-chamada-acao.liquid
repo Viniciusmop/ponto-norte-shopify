@@ -54,10 +54,11 @@
                 {% else %}
                   role="link" aria-disabled="true"
                 {% endif %}
-                class="button{% if block.settings.secondary %} button--secondary{% else %} button--primary{% endif %}"
+                class="button pn-botao{% if block.settings.secondary %} button--secondary{% else %} button--primary{% endif %}"
                 {{ block.shopify_attributes }}
               >
                 {{- block.settings.label | escape -}}
+        {%- render 'pn-seta' -%}
               </a>
             {%- endif -%}
           {%- endfor -%}

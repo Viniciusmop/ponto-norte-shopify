@@ -1,0 +1,9 @@
+{%- comment -%}
+  Seta usada dentro dos botões das seções pn-*. Decorativa (aria-hidden).
+  Uso: <a class="button pn-botao">Texto{% render 'pn-seta' %}</a>
+{%- endcomment -%}
+<span class="pn-botao__seta" aria-hidden="true">
+  <svg viewBox="0 0 20 20" fill="none" focusable="false">
+    <path d="M3 10h13M11 4.5 16.5 10 11 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+  </svg>
+</span>

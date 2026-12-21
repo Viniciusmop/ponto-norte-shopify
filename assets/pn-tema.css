@@ -82,3 +82,52 @@ h1, h2, h3,
   height: 0.4rem;
   background: rgb(var(--pn-laranja));
 }
+
+/*
+  Botões: canto inferior direito cortado na diagonal (como uma placa de trilha)
+  e seta que avança no hover. Vale para todos os botões cheios do tema,
+  inclusive "Adicionar ao carrinho"; botões de contorno ficam retos.
+*/
+.button:not(.button--secondary):not(.button--tertiary),
+.shopify-payment-button__button--unbranded {
+  --pn-corte: 1.2rem;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pn-corte)), calc(100% - var(--pn-corte)) 100%, 0 100%);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.button:not(.button--secondary):not(.button--tertiary):hover,
+.shopify-payment-button__button--unbranded:hover {
+  filter: brightness(1.1);
+}
+
+.button:not(.button--secondary):not(.button--tertiary):active {
+  transform: translateY(1px);
+}
+
+.pn-botao {
+  gap: 1.2rem;
+  min-height: 5.4rem;
+  padding: 0 3.2rem;
+}
+
+.pn-botao__seta {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.pn-botao__seta svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.pn-botao:hover .pn-botao__seta {
+  transform: translateX(0.4rem);
+}
+
+/* Botão de contorno sobre foto escura: borda clara */
+.pn-destaque .button--secondary,
+.pn-cta-wrap--imagem .button--secondary {
+  --color-button-text: 255, 255, 255;
+  --border-opacity: 1;
+  color: #fff;
+}

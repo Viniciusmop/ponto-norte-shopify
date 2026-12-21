@@ -3,7 +3,7 @@
     "pn_destaque": {
       "type": "pn-destaque",
       "settings": {
-        "image": "shopify://shop_images/pn-hero-trilha-floresta.jpg",
+        "image": "shopify://shop_images/pn-hero-silhueta.jpg",
         "overlay_opacity": 90,
         "height": "large",
         "eyebrow": "Mountain bikes montadas sob encomenda",
@@ -22,7 +22,8 @@
         "heading": "Escolha a sua",
         "collection": "all",
         "products_to_show": 4,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt"
       }
     },
     "pn_trilha": {
