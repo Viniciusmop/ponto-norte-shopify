@@ -28,7 +28,7 @@
         "t": {
           "type": "text",
           "settings": {
-            "text": "<p>A Ponto Norte nasceu da trilha. Em vez de vender bicicletas de prateleira, montamos cada uma sob encomenda: escolhemos os componentes, regulamos câmbio e freios e ajustamos o quadro à altura de quem vai usar.</p>",
+            "text": "<p>A Ponto Norte nasceu da trilha. Em vez de vender bicicletas de prateleira, montamos cada uma sob encomenda: escolhemos os componentes, regulamos câmbio e freios e ajustamos o quadro à altura de quem vai usar.</p><p>O nome vem da bússola. O norte é a direção que a gente escolhe antes de sair, e é assim que pensamos cada bike: primeiro entender para onde você vai pedalar, depois montar a bicicleta certa para isso.</p>",
             "text_style": "body"
           }
         },
@@ -81,12 +81,20 @@
             "title": "Garantia de verdade",
             "text": "<p>1 ano no quadro e troca de tamanho em até 30 dias.</p>"
           }
+        },
+        "v4": {
+          "type": "column",
+          "settings": {
+            "title": "Atendimento de quem pedala",
+            "text": "<p>Dúvida de tamanho, peça ou trilha? Quem responde entende de bike.</p>"
+          }
         }
       },
       "block_order": [
         "v1",
         "v2",
-        "v3"
+        "v3",
+        "v4"
       ],
       "settings": {
         "title": "O que nos move",
@@ -94,7 +102,7 @@
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
-        "columns_desktop": 3,
+        "columns_desktop": 4,
         "column_alignment": "left",
         "background_style": "primary",
         "color_scheme": "scheme-2",
@@ -102,11 +110,138 @@
         "padding_top": 48,
         "padding_bottom": 48
       }
+    },
+    "processo": {
+      "type": "image-with-text",
+      "blocks": {
+        "c": {
+          "type": "caption",
+          "settings": {
+            "caption": "Como montamos",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Do pedido à trilha em 4 etapas",
+            "heading_size": "h1"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<ol><li><strong>Pedido:</strong> você escolhe o modelo, o tamanho e a cor.</li><li><strong>Montagem:</strong> a bike é montada peça por peça na oficina em até 5 dias úteis.</li><li><strong>Regulagem e teste:</strong> câmbio, freios e suspensão são ajustados e testados antes de embalar.</li><li><strong>Entrega:</strong> sai em caixa reforçada, com rastreio e guia para o encaixe final.</li></ol>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "c",
+        "h",
+        "t"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/pn-estrada-de-terra.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "numeros": {
+      "type": "multicolumn",
+      "blocks": {
+        "n1": {
+          "type": "column",
+          "settings": {
+            "title": "5 dias úteis",
+            "text": "<p>para montar e regular a sua bike</p>"
+          }
+        },
+        "n2": {
+          "type": "column",
+          "settings": {
+            "title": "3 tamanhos",
+            "text": "<p>de quadro, P, M e G, pela sua altura</p>"
+          }
+        },
+        "n3": {
+          "type": "column",
+          "settings": {
+            "title": "30 dias",
+            "text": "<p>para trocar de tamanho sem custo de frete</p>"
+          }
+        },
+        "n4": {
+          "type": "column",
+          "settings": {
+            "title": "1 ano",
+            "text": "<p>de garantia no quadro</p>"
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "settings": {
+        "title": "Ponto Norte em números",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "columns_desktop": 4,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "2",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "chamada": {
+      "type": "pn-chamada-acao",
+      "blocks": {
+        "b1": {
+          "type": "button",
+          "settings": {
+            "label": "Ver bicicletas",
+            "link": "shopify://collections/all"
+          }
+        },
+        "b2": {
+          "type": "button",
+          "settings": {
+            "label": "Perguntas frequentes",
+            "link": "shopify://pages/perguntas-frequentes"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "eyebrow": "Bora pedalar?",
+        "heading": "Escolha a sua e a gente monta",
+        "text": "<p>Cada bike sai da oficina pronta para a primeira pedalada.</p>",
+        "color_scheme": "scheme-3"
+      }
     }
   },
   "order": [
     "main",
     "historia",
-    "valores"
+    "processo",
+    "valores",
+    "numeros",
+    "chamada"
   ]
 }

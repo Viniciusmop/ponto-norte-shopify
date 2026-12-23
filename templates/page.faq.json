@@ -7,55 +7,183 @@
         "padding_bottom": 0
       }
     },
-    "perguntas": {
+    "compra": {
+      "type": "collapsible-content",
+      "blocks": {
+        "q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Quais formas de pagamento vocês aceitam?",
+            "row_content": "<p>Cartão de crédito, Pix e boleto, todos pelo checkout seguro da Shopify. As opções de parcelamento aparecem na etapa de pagamento.</p>",
+            "icon": "lock"
+          }
+        },
+        "q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "O pagamento por Pix ou boleto tem prazo?",
+            "row_content": "<p>O Pix é confirmado na hora. O boleto leva até 2 dias úteis para compensar, e a montagem só começa depois da confirmação.</p>",
+            "icon": "stopwatch"
+          }
+        },
+        "q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Posso comprar a bike e o capacete juntos com desconto?",
+            "row_content": "<p>Sim. Com uma bicicleta e um capacete no mesmo carrinho, os dois ganham 10% de desconto automaticamente, sem cupom.</p>",
+            "icon": "price_tag"
+          }
+        },
+        "q4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Como acompanho meu pedido?",
+            "row_content": "<p>Você recebe um e-mail a cada etapa: pedido confirmado, bike montada e envio com o código de rastreio da transportadora.</p>",
+            "icon": "clipboard"
+          }
+        },
+        "q5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Preciso criar uma conta para comprar?",
+            "row_content": "<p>Não. Dá para finalizar a compra só com e-mail e endereço. A conta é opcional e serve para ver o histórico de pedidos.</p>",
+            "icon": "silhouette"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Compra e pagamento",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "row",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": true,
+        "padding_top": 24,
+        "padding_bottom": 12
+      }
+    },
+    "entrega": {
       "type": "collapsible-content",
       "blocks": {
         "q1": {
           "type": "collapsible_row",
           "settings": {
             "heading": "Quanto tempo leva para montar e entregar a bike?",
-            "row_content": "<p>A montagem leva até 5 dias úteis após a confirmação do pagamento. Depois, o prazo da transportadora aparece no checkout, calculado pelo seu CEP.</p>",
+            "row_content": "<p>A montagem leva até 5 dias úteis depois da confirmação do pagamento. O prazo da transportadora aparece no checkout, calculado pelo seu CEP.</p>",
             "icon": "stopwatch"
           }
         },
         "q2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Como escolho o tamanho certo do quadro?",
-            "row_content": "<p>Use a sua altura como referência: <strong>P</strong> de 1,55 m a 1,68 m, <strong>M</strong> de 1,68 m a 1,80 m e <strong>G</strong> de 1,80 m a 1,92 m. Ficou em dúvida? Fale com a gente pela página de Contato.</p>",
-            "icon": "ruler"
+            "heading": "A bicicleta chega montada?",
+            "row_content": "<p>Chega 90% montada e regulada. Guidão e pedais vão desmontados para o transporte, junto com as ferramentas e um guia rápido para o encaixe final, que leva uns 15 minutos.</p>",
+            "icon": "box"
           }
         },
         "q3": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "A bicicleta chega montada?",
-            "row_content": "<p>Chega 90% montada e regulada. Guidão e pedais vão desmontados para o transporte, com as ferramentas e um guia rápido para o encaixe final.</p>",
-            "icon": "box"
+            "heading": "Vocês entregam no Brasil todo?",
+            "row_content": "<p>Sim, por transportadora, para qualquer CEP do Brasil. O valor e o prazo do frete aparecem no checkout antes de você pagar.</p>",
+            "icon": "truck"
           }
         },
         "q4": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Posso trocar de tamanho depois?",
-            "row_content": "<p>Sim. Fazemos a troca por outro tamanho do mesmo modelo em até 30 dias, sem custo de frete na primeira troca.</p>",
-            "icon": "return"
+            "heading": "Como a bike é embalada?",
+            "row_content": "<p>Em caixa reforçada, com proteção no quadro, nas rodas e no câmbio. As peças pequenas vão em um kit separado e identificado.</p>",
+            "icon": "box"
           }
         },
         "q5": {
           "type": "collapsible_row",
           "settings": {
+            "heading": "A caixa chegou danificada. E agora?",
+            "row_content": "<p>Fotografe a caixa e a bike e fale com a gente em até 48 horas após o recebimento. Resolvemos com a transportadora e trocamos o que for preciso.</p>",
+            "icon": "chat_bubble"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Montagem e entrega",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "row",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "trocas": {
+      "type": "collapsible-content",
+      "blocks": {
+        "q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Como escolho o tamanho certo do quadro?",
+            "row_content": "<p>Use a sua altura como referência: <strong>P</strong> de 1,55 m a 1,68 m, <strong>M</strong> de 1,68 m a 1,80 m e <strong>G</strong> de 1,80 m a 1,92 m. Se ficar entre dois tamanhos, prefira o menor para trilha e o maior para estrada.</p>",
+            "icon": "ruler"
+          }
+        },
+        "q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Posso trocar de tamanho depois?",
+            "row_content": "<p>Sim. A troca por outro tamanho do mesmo modelo pode ser pedida em até 30 dias, sem custo de frete na primeira troca.</p>",
+            "icon": "return"
+          }
+        },
+        "q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Posso desistir da compra?",
+            "row_content": "<p>Pode. Você tem 7 dias a partir do recebimento para devolver, como prevê o Código de Defesa do Consumidor. O reembolso sai em até 10 dias úteis depois que a bike chega de volta.</p>",
+            "icon": "return"
+          }
+        },
+        "q4": {
+          "type": "collapsible_row",
+          "settings": {
             "heading": "Qual é a garantia?",
-            "row_content": "<p>1 ano no quadro contra defeitos de fabricação e 90 dias nos componentes.</p>",
+            "row_content": "<p>1 ano no quadro contra defeitos de fabricação e 90 dias nos componentes. Desgaste natural de pneus, pastilhas e corrente não entra na garantia.</p>",
             "icon": "check_mark"
+          }
+        },
+        "q5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vocês fazem revisão e manutenção?",
+            "row_content": "<p>A primeira revisão, com ajuste de câmbio e freios, é recomendada depois dos primeiros 30 dias de uso. Fale com a gente pelo contato para combinar.</p>",
+            "icon": "star"
           }
         },
         "q6": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Quais formas de pagamento vocês aceitam?",
-            "row_content": "<p>Cartão de crédito, Pix e boleto, todos pelo checkout seguro da Shopify.</p>",
-            "icon": "lock"
+            "heading": "O capacete serve em qualquer cabeça?",
+            "row_content": "<p>Ele vem em P, M e G e tem regulagem traseira por roldana. Meça a circunferência da cabeça logo acima das sobrancelhas para escolher o tamanho.</p>",
+            "icon": "ruler"
           }
         }
       },
@@ -69,14 +197,14 @@
       ],
       "settings": {
         "caption": "",
-        "heading": "Perguntas frequentes",
-        "heading_size": "h1",
+        "heading": "Tamanho, trocas e garantia",
+        "heading_size": "h2",
         "heading_alignment": "left",
         "layout": "row",
         "container_color_scheme": "scheme-2",
         "color_scheme": "scheme-1",
-        "open_first_collapsible_row": true,
-        "padding_top": 24,
+        "open_first_collapsible_row": false,
+        "padding_top": 12,
         "padding_bottom": 48
       }
     },
@@ -104,7 +232,9 @@
   },
   "order": [
     "main",
-    "perguntas",
+    "compra",
+    "entrega",
+    "trocas",
     "contato"
   ]
 }
