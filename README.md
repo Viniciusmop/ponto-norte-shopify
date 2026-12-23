@@ -6,7 +6,8 @@ O ponto de partida é o [Dawn](https://github.com/Shopify/dawn), tema de referê
 
 | | |
 |---|---|
-| **Loja** | https://case-vinicius.myshopify.com (loja de desenvolvimento, protegida por senha; a senha vai junto com a entrega) |
+| **Loja** | https://case-vinicius.myshopify.com |
+| **Senha de visitante** | `skotru` (lojas de desenvolvimento da Shopify não podem ficar abertas ao público; essa senha só libera a vitrine) |
 | **Vídeo** | _(link do vídeo)_ |
 | **Stack** | Shopify Online Store 2.0 · Liquid · CSS · Shopify CLI · Theme Check · GitHub Actions |
 
