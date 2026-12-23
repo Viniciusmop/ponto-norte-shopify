@@ -52,7 +52,8 @@ O ponto de partida é o [Dawn](https://github.com/Shopify/dawn), tema de referê
 Além do roteiro, a loja foi tratada como um site publicado de verdade:
 
 - **Marca:** nome Ponto Norte, logo e favicon próprios.
-- **Institucional:** páginas *Sobre*, *Perguntas frequentes* e *Contato*; políticas de frete, trocas, termos e privacidade; rodapé com menus *Institucional* e *Ajuda* e newsletter.
+- **Institucional:** página *Sobre* (história, como montamos, valores e números), *Perguntas frequentes* com 16 respostas em 3 grupos, *Contato*; políticas de frete, trocas, termos e privacidade; rodapé com menus *Institucional* e *Ajuda* e newsletter.
+- **Navegação:** menu principal com submenus por tipo de bike (Mountain Bike, Urbanas e Gravel), Acessórios, Sobre e Ajuda, seguindo o padrão das lojas de bicicleta pesquisadas.
 - **Catálogo:** coleções com descrição e banner, coleção *Acessórios*, ficha técnica também no capacete (template `product.capacete`) e "Você também pode gostar" na página de produto.
 
 A loja está toda em português (idioma padrão pt-BR, menus e páginas traduzidos).
@@ -79,8 +80,8 @@ templates/
   index.json                Home montada com as seções pn-*
   product.json              Página de produto com a ficha técnica e vantagens
   product.capacete.json     Variação da página de produto com a ficha do capacete
-  page.sobre.json           Página Sobre (história, oficina e valores)
-  page.faq.json             Perguntas frequentes em acordeão
+  page.sobre.json           Página Sobre (história, processo, valores, números)
+  page.faq.json             Perguntas frequentes em 3 grupos de acordeão
 sections/footer-group.json  Rodapé com marca, menus e newsletter
 config/
   settings_data.json        Cores, fontes, logo, favicon e carrinho lateral
@@ -179,6 +180,7 @@ Cada etapa foi entregue num pull request próprio:
 | [#8](https://github.com/Viniciusmop/ponto-norte-shopify/pull/8) | Organização do README e do repositório |
 | [#9](https://github.com/Viniciusmop/ponto-norte-shopify/pull/9) | Marca, rodapé institucional, FAQ, Sobre e página de capacete |
 | [#10](https://github.com/Viniciusmop/ponto-norte-shopify/pull/10) | Itens bônus: desconto com Shopify Functions e webhooks de pedidos |
+| [#11](https://github.com/Viniciusmop/ponto-norte-shopify/pull/11) | FAQ completo, página Sobre ampliada e menu com submenus |
 
 ---
 
@@ -202,6 +204,7 @@ O desafio permite IA, desde que eu saiba explicar cada trecho. Usei o Claude (An
 | Catálogo | Gerou o CSV com bicicletas, variantes e capacete | Conferi a importação e as variantes no admin |
 | Metaobject | Fez o cadastro no admin pelo navegador | Conferi as chaves e o resultado na loja |
 | Identidade visual | Pesquisou referências de MTB e propôs paleta, tipografia e fotos | Aprovei o visual e pedi os ajustes de foto e botões |
+| Conteúdo e navegação | Escreveu as perguntas frequentes e a página Sobre e montou o menu a partir de lojas de bike de referência | Pedi as seções, aprovei os textos e a estrutura do menu |
 | Itens bônus | Escreveu a Function de desconto, o receptor de webhooks e os testes | Revisei a regra e rodei os testes |
 | Git e documentação | Organizou os commits por etapa e redigiu o README | Revisei o texto e as decisões descritas |
 
